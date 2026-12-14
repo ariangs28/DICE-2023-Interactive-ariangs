@@ -1,0 +1,5 @@
+Copyright (c) 2026 Arisa Angspatt. All rights reserved.
+
+This website and its original UI, visualizations, and JavaScript implementation are the exclusive property of Arisa Angspatt. No part of this codebase may be copied, modified, distributed, or used in derivative works without explicit written permission from the author.
+
+Portions of the underlying DICE-2023 mathematical equations and parameter values are adapted from sylvaticus/DICEModel.jl (MIT License).
