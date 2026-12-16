@@ -425,14 +425,14 @@ function renderEquationsTab() {
     </div>
 
     <div class="eq-card">
-      <h3>4. Applications to the real world</h3>
-      <p><strong>Key Levers to Watch in the Real World:</strong></p>
+      <h3>4. Applications to the Real World</h3>
+      <p><strong>Key Parameters to Watch in the Real World:</strong></p>
       <ul style="padding-left:1.2rem; font-size:0.88rem;">
-        <li><strong>Pure Time Preference (<code>prstp</code>) &amp; Climate Beta (<code>betaclim</code>):</strong> Both of these control how heavily future climate damages are discounted into today's dollars. Higher values sharply lower the 2020 Social Cost of Carbon.</li>
+        <li><strong>Pure Time Preference (<code>prstp</code>) &amp; Climate Beta (<code>betaclim</code>):</strong> Both of these control how heavily future climate damages are discounted into today's dollars. The rate of pure time prefrance changes how much weight people or policymakers give to the present versus the future while Climate Beta captures how closely the risk profile of climate investments (so like abatement or clean energy) matches the overall economy's market risk. Higher values of both lower the 2020 Social Cost of Carbon.</li>
         <li><strong>Quadratic Damage Coefficient (<code>a2base</code>):</strong> Governs economic sensitivity to warming. Tripling it from <code>0.003467</code> to <code>0.01</code> (<em>Alternative High Damages</em>) reflects non-market and catastrophic climate risks.</li>
         <li><strong>Backstop Technology Cost (<code>pback2050</code>):</strong> Represents the real-world cost per ton of $\\text{CO}_2$ of zero-carbon replacement technologies (e.g., direct air capture, green hydrogen) needed to reach net zero.</li>
       </ul>
-      <p style="margin-top:0.9rem;"><strong>Nordhaus's Preset Breakdown:</strong></p>
+      <p style="margin-top:0.9rem;"><strong>Breakdown of Nordhaus's Preset DICE simulations:</strong></p>
       <ul style="padding-left:1.2rem; font-size:0.88rem;">
         <li><strong>C/B Optimal:</strong> Unconstrained welfare-maximizing path balancing marginal abatement costs against marginal climate damages.</li>
         <li><strong>Base (Current Policies):</strong> Simulates minimal climate action (carbon price starting at ~$6/tCO₂ and growing at 2.5%/yr).</li>
