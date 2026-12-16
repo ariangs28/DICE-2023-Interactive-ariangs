@@ -3,10 +3,12 @@
 // this is arisa angspatts rebuilt of Nordhaus's DICE-2023 in javascript
 // bc its easier to run in browser, origional code was in julia
 // from sylvaticus/DICEModel.jl which can be found in this link here:
-// https://github.com/sylvaticus/DICEModel.jl/blob/main/src/CoreModel.jl 
+// https://github.com/sylvaticus/DICEModel.jl/blob/main/src/CoreModel.jl
+// the real interactive can be found here in ghithub:
+// https://ariangs28.github.io/DICE-2023-Interactive-ariangs/
 // ----------------------------------------------------------------------
 
-// not to self javasctip uses "//" to tab out not "#" in R
+// note to self javasctip uses "//" to tab out not "#" in R
 
 const DICE2023_DEFAULTS = {
   // Timing
