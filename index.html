@@ -343,7 +343,7 @@
       border-color: var(--teal);
     }
 
-    /* Equations & Guide Cards (Clean Academic Paper Style - No AI Callout Boxes) */
+    /* Equations & Guide Cards */
     .doc-container {
       max-width: 960px;
       margin: 0 auto;
@@ -403,6 +403,116 @@
       background: var(--navy);
       color: #ffffff;
     }
+    /* Excel Data Output (similar to excel solver data) */
+    .solver-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 0.9rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+    }
+    .solver-cell-tag {
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 600;
+      margin-right: 0.35rem;
+    }
+    .tag-obj { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .tag-dec { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .tag-state { background: #edf3f4; color: #334155; border: 1px solid #cbd5e1; }
+
+    .solver-scroll-box {
+      max-height: 68vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table.solver-grid {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+    table.solver-grid thead th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 0.65rem 0.85rem;
+      text-align: right;
+      font-weight: 600;
+      border-bottom: 2px solid var(--teal);
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    table.solver-grid thead th:first-child,
+    table.solver-grid tbody td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      text-align: left;
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 700;
+      border-right: 2px solid var(--border);
+    }
+    table.solver-grid thead th:first-child {
+      z-index: 4;
+      background: #0a1d30;
+      color: #ffffff;
+    }
+    table.solver-grid tbody td {
+      padding: 0.5rem 0.85rem;
+      text-align: right;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #edf2f4;
+      color: var(--text);
+    }
+    table.solver-grid tbody tr:hover td {
+      background: #f1f8f9;
+    }
+    table.solver-grid tbody td.col-decision {
+      background: rgba(224, 242, 254, 0.35);
+      color: #075985;
+      font-weight: 500;
+    }
+    .var-glossary {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0 1.1rem;
+      font-size: 0.84rem;
+    }
+    .var-glossary th, .var-glossary td {
+      padding: 0.45rem 0.65rem;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+    .var-glossary th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .var-sym {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      color: var(--teal-dark);
+      width: 130px;
+    }
+
   </style>
 </head>
 <body>
@@ -421,12 +531,14 @@
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="tab-sim">1. Interactive Simulator & Charts</button>
-    <button class="tab-btn" data-tab="tab-eq">2. Live Equations & Step-by-Step Math</button>
-    <button class="tab-btn" data-tab="tab-guide">3. Parameter & Model Guide</button>
-  </nav>
+  <button class="tab-btn active" data-tab="tab-sim">1. Interactive Simulator & Charts</button>
+  <button class="tab-btn" data-tab="tab-readme">2. README</button>
+  <button class="tab-btn" data-tab="tab-eq">3. Equations & Parameters</button>
+  <button class="tab-btn" data-tab="tab-data">4. Model Data & Solver Output</button>
+  <button class="tab-btn" data-tab="tab-triplet">5. Triple-T IAM (not dice, risa experiments)</button>
+</nav>
 
-  <!-- TAB 1: SIMULATOR -->
+  <!-- MARK: TAB 1: SIMULATOR (interactive model and chart visualizations)-->
   <section id="tab-sim" class="tab-panel active">
     <div class="sim-layout">
       <aside class="sidebar">
@@ -463,36 +575,165 @@
     </div>
   </section>
 
-  <!-- TAB 2: LIVE EQUATIONS -->
-  <section id="tab-eq" class="tab-panel">
-    <div class="doc-container" id="equationsContainer"></div>
-  </section>
-
-  <!-- TAB 3: PARAMETER GUIDE -->
-  <section id="tab-guide" class="tab-panel">
+  <!-- MARK: TAB 2: README -->
+  <section id="tab-readme" class="tab-panel">
     <div class="doc-container">
       <div class="eq-card">
-        <h3>How DICE-2023 Works</h3>
-        <p>The <strong>Dynamic Integrated Climate-Economy (DICE-2023)</strong> model couples a neoclassical Ramsey-Cass-Koopmans economic growth model with the <strong>DFAIR</strong> 4-reservoir carbon cycle and a 2-layer ocean/atmosphere thermal model over 81 five-year periods (2020–2420). Instead of running in GAMS or Excel Solver, this web application optimizes the emissions control rate $\mu(t)$ and savings rate $S(t)$ directly in your browser.</p>
+        <h3>DICE-2023 Interactive README</h3>
+        <p>Welcome Hungry Child. Humanity has been abstracted to integrated assesment models but behold... this one has sliders :)<p>
+        <p>Welcome to the DICE-2023 welfare optimiation IAM interactive for beginners who want to begin exploring William Nordhaus's DICE-2023 model without requireing GAMS or going through the clunkey process of optimizing in Excel or Solver. This interactive aims to streamline the optimization process, making it easier for students to interpret results and data.</p>
+
+        <h4 style="color:var(--navy); margin-top:1.25rem; margin-bottom:0.4rem;">What is DICE-2023?</h4>
+        <p>In 1975, William Nordhaus embarked on his nobel prize winning journey of trying to model climate change through Integrated Assesment Models (IAMSs). Between 1980-2023 Nordhaus built the Dynamic Integrated Climate-Economy also known as "DICE," which links a neoclassical Ramsey-Cass-Koopmans economic growth model with a geophysical carbon cycle and climate system. Across 81 five-year observation periods (2020–2420), the optimizer solves a core question: <strong>How much present consumption should society give up to cut greenhouse gas emissions today in order to avoid severe climate damages in the future?</strong> Instead of forcing an arbitrary emissions target, the baseline model chooses the emissions control rate $\mu(t)$ and capital savings rate $S(t)$ in every period to maximize discounted global social welfare ($W$).</p>
+
+        <h4 style="color:var(--navy); margin-top:1.25rem; margin-bottom:0.4rem;">How the Interactive Works (Interactive is located in Tab 1, you are currently in Tab 2)</h4>
+        <ul style="padding-left:1.25rem; margin-top:0.4rem;">
+          <li style="margin-bottom:0.55rem;"><strong>Adjusting Parameters (Left Sidebar):</strong> When you first open the interactive, the sliders are set to show the official DICE-2023 Cost-Benefit Optimal assumptions. You can select one of the 11 official presets or drag any parameter slider. Whenever you change a parameter away from Nordhaus’s default, the slider turns <strong>a darker blue</strong> so you can track every modification. (Note that you cannot acess previous modifications after changing parameters or resetting to DICE-2023 baseline.)</li>
+          <li style="margin-bottom:0.55rem;"><strong>Running the Optimizer (<code>▶ Run Custom Model</code>):</strong> Click <strong>Run Custom Model</strong> in the top-right header. A welfare optimizer coded in JavaScript re-solves for the optimal abatement and savings paths across all 81 periods and plots your run as <strong>blue hash marks</strong> over the solid teal which repersents <strong>DICE-2023 Baseline</strong>.</li>
+          <li style="margin-bottom:0.55rem;"><strong>Saving Charts & Exporting Data:</strong> Hover over any of the 8 charts to see exact year-by-year values, pan or zoom, and click the camera icon in the top-right corner of any chart to save it as a PNG. Click <strong>Export Data (CSV)</strong> in the top right header to download all 81 periods to export into Excel or R (Note that Tab 4 also contains the solver output).</li>
+          <li style="margin-bottom:0.55rem;"><strong>Resetting (<code>↺ Reset to DICE-2023 Baseline</code>):</strong> Have no fear. Click the <strong>Reset to DICE-2023 Baseline</strong> button to restore all default assumptions. (Note that there is no "undo" button, so screenshot or download any PNG charts or CSV files before resetting or changing parameters.)</li>
+        </ul>
+
+        <h4 style="color:var(--navy); margin-top:1.25rem; margin-bottom:0.4rem;">Other Tabs (These are very helpful if you are a math geek or are into data analysis!)</h4>
+        <ul style="padding-left:1.25rem; margin-top:0.4rem;">
+          <li style="margin-bottom:0.45rem;"><strong>Tab 3. Equations & Parameters:</strong> Breaks down every equation in DICE-2023, defines every symbol and coefficient, and explains what the 11 presets represent.</li>
+          <li><strong>Tab 4. Model Data & Solver Output:</strong> Mirrors the spreadsheet view from Excel DICE so you can view the specific the Objective Cell ($W$), Decision Variables ($\mu(t), S(t)$), and State Variables period-by-period.</li>
+        </ul>
+
+        <h4 style="color:var(--navy); margin-top:1.25rem; margin-bottom:0.4rem;">Software & Code Verification Note</h4>
+        <p style="margin-bottom:0;">While this web app reproduces the official equations and parameters of DICE-2023 (<code>CoreModel.jl</code> / GAMS), no climate-economy codebase is guaranteed free of numerical or implementation bugs. As William Nordhaus notes in the <em>DICE-2023 User’s Manual</em> (p. UG-42): <em>“A rule of thumb is that well-developed software contains in the order of 1 error per source line of code (SLOC). Since many computerized climate and integrated assessment models contain between 10,000 and 1 million SLOC, there is the prospect of many bugs contained in our code.”</em></p>
       </div>
-      <table class="param-table">
-        <thead>
-          <tr>
-            <th>Parameter</th>
-            <th>Category</th>
-            <th>DICE-2023 Original</th>
-            <th>Units</th>
-            <th>Economic / Physical Meaning</th>
-          </tr>
-        </thead>
-        <tbody id="guideTableBody"></tbody>
-      </table>
+    </div>
+  </section>
+
+  <!-- MARK: TAB 3: EQUATIONS & PARAMETERS (break down of welfare functions and parameters)-->
+  <section id="tab-eq" class="tab-panel">
+    <div class="doc-container">
+      <div id="equationsContainer"></div>
+
+      <div class="eq-card">
+        <h3>Complete DICE-2023 Parameter Reference</h3>
+        <p style="font-size:0.86rem; color:var(--muted);">All default values below match Nordhaus &amp; Barrage (2023/2024) <code>Parameters.jl</code> and the DICE-2023 GAMS/Excel release.</p>
+        <table class="param-table">
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Category</th>
+              <th>DICE-2023 Default</th>
+              <th>Units</th>
+              <th>Economic / Physical Meaning</th>
+            </tr>
+          </thead>
+          <tbody id="guideTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARK: TAB 4: MODEL DATA & SOLVER OUTPUT (excel-style visualizer)-->
+  <section id="tab-data" class="tab-panel">
+    <div class="doc-container" style="max-width:1240px;">
+      <div class="eq-card" style="margin-bottom:1rem; padding:1.15rem 1.5rem;">
+        <h3 style="margin-bottom:0.45rem;">Solver Worksheet View (2020–2420)</h3>
+        <p style="margin:0; font-size:0.86rem; color:var(--muted);">In Excel DICE, the solver maximizes the single <strong>Objective Cell ($W$)</strong> (B66) by choosing two <strong>Decision Variables</strong> $\mu(t)$ and $S(t)$ in each 5-year period subject to the capital, carbon, and temperature transition equations. This data spread emulates aspects of that in a much easier way to interpret. Scroll both horizontally and vertically below to interact with the current active run (<span id="dataRunLabel" style="font-weight:700; color:var(--navy);">DICE-2023 Baseline</span>).</p>
+      </div>
+
+      <div class="solver-summary-strip" id="solverSummaryStrip"></div>
+
+      <div class="solver-scroll-box">
+        <table class="solver-grid" id="solverDataTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARK: TAB 5: TRIPLE-T IAM -->
+  <section id="tab-triplet" class="tab-panel">
+    <div class="sim-layout">
+      <!-- Left Sidebar Controls -->
+      <aside class="sidebar">
+        <div class="scenario-box">
+          <label>1. Discounting Scenarios to Compare</label>
+          <div id="ttScenarioChecks" style="display:flex; flex-direction:column; gap:0.4rem; font-size:0.83rem; margin-top:0.45rem;">
+            <label style="font-weight:500; text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:0.45rem; margin:0; cursor:pointer;">
+              <input type="checkbox" value="low_rho" checked /> Stern (0.1% Pure Time Preference)
+            </label>
+            <label style="font-weight:500; text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:0.45rem; margin:0; cursor:pointer;">
+              <input type="checkbox" value="high_rho" checked /> Nordhaus (1.5% DICE-like)
+            </label>
+            <label style="font-weight:500; text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:0.45rem; margin:0; cursor:pointer;">
+              <input type="checkbox" value="tiered_arisa" checked /> Triple-T (Arisa 3-Tiered)
+            </label>
+            <label style="font-weight:500; text-transform:none; letter-spacing:0; display:flex; align-items:center; gap:0.45rem; margin:0; cursor:pointer;">
+              <input type="checkbox" value="weitzman_gamma" checked /> Weitzman Gamma Discounting
+            </label>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:0.5rem; margin-bottom:1rem;">
+          <button id="btnRunTripleT" class="btn-run" style="flex:1;">▶ Run Triple-T Model</button>
+          <button id="btnResetTripleT" class="btn-export" style="padding:0.55rem 0.7rem;" title="Reset Triple-T parameters">↺</button>
+        </div>
+
+        <div id="ttAccordionContainer"></div>
+      </aside>
+
+      <!-- Main Results Panel -->
+      <main>
+        <div class="status-bar">
+          <div>
+            <strong>Triple-T IAM:</strong> Three-Tiered Social Discounting (<code>PRG</code>, <code>REG</code>, <code>SEG</code>) &amp; Carbon Removal
+          </div>
+          <div id="ttSolveStatus" style="color: var(--teal-dark); font-weight: 600;">Ready</div>
+        </div>
+
+        <!-- Summary Comparison Table -->
+        <div class="eq-card" style="padding:1.1rem 1.25rem; margin-bottom:1.1rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:0.65rem;">Summary Comparison Across Discounting Frameworks</h3>
+          <div style="overflow-x:auto;">
+            <table class="calc-table" id="ttSummaryTable" style="margin-top:0; white-space:nowrap;">
+              <thead>
+                <tr>
+                  <th>Scenario</th>
+                  <th>Abate 2050</th>
+                  <th>Abate 2100</th>
+                  <th>Peak Temp</th>
+                  <th>2050 Temp</th>
+                  <th>2100 Temp</th>
+                  <th>Final REG</th>
+                  <th>Final SEG</th>
+                  <th>SCC ($/tCO₂)</th>
+                  <th>Eff. PRG</th>
+                  <th>Eff. REG</th>
+                  <th>Eff. SEG</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Plotly Trajectories -->
+        <div class="charts-grid">
+          <div class="chart-card"><div id="tt-chart-mu"></div></div>
+          <div class="chart-card"><div id="tt-chart-temp"></div></div>
+          <div class="chart-card"><div id="tt-chart-reg"></div></div>
+          <div class="chart-card"><div id="tt-chart-seg"></div></div>
+        </div>
+
+        <!-- Brief Research Notes & Diagnostics -->
+        <div class="eq-card" style="margin-top:1.1rem; padding:1.15rem 1.4rem;">
+          <h3 style="font-size:1.05rem; margin-bottom:0.45rem;">About the Triple-T IAM &amp; Optimization Diagnostics</h3>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:0.75rem;">Unlike standard DICE—which applies a single discount rate to aggregate consumption—<strong>Triple-T IAM</strong> partitions welfare into three tracks: <strong>Private Goods (PRG)</strong> discounted at $\rho_P = 4.0\%$, <strong>Regeneratable Ecological Goods (REG)</strong> such as forests and fisheries discounted at $\rho_R = 1.5\%$, and <strong>Sovereign Ecological Goods (SEG)</strong> with irreversible tipping risks discounted at $\rho_S = 0.0\%$, alongside atmospheric carbon removal.</p>
+          <pre id="ttDiagnosticsBox" style="background:var(--bg); border:1px solid var(--border); padding:0.75rem 1rem; border-radius:var(--radius); font-family:'IBM Plex Mono', monospace; font-size:0.78rem; margin:0; overflow-x:auto; color:var(--navy);"></pre>
+        </div>
+      </main>
     </div>
   </section>
 
   <script src="diceEngine.js"></script>
+  <script src="tripleT.js"></script>
   <script src="app.js"></script>
-
+  
   <footer style="text-align:center; padding:1.5rem; font-size:0.8rem; color:#4b5d6c; border-top:1px solid #ccd9de; margin-top:2rem;">
   © 2026 Arisa Angspatt. All rights reserved. | Built upon Nordhaus’s DICE-2023 framework.
 </footer>
